@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<modification>
+  <name>BeTA - Third-level menu categories without product counts</name>
+  <code>beta_menu_third_level</code>
+  <version>1.0</version>
+  <author>BeTA</author>
+
+  <file path="catalog/controller/common/menu.php">
+    <operation error="abort">
+      <search regex="true"><![CDATA[~foreach\s*\(\$children as \$child\)\s*\{\s*\$filter_data\s*=.*?\$children_data\[\]\s*=\s*array\(.*?\);\s*\}~s]]></search>
+      <add position="replace"><![CDATA[foreach ($children as $child) {
+					$child_path = $category['category_id'] . '_' . $child['category_id'];
+					$grandchildren_data = array();
+
+					foreach ($this->model_catalog_category->getCategories($child['category_id']) as $grandchild) {
+						$grandchildren_data[] = array(
+							'name' => $grandchild['name'],
+							'href' => $this->url->link('product/category', 'path=' . $child_path . '_' . $grandchild['category_id'])
+						);
+					}
+
+					$children_data[] = array(
+						'name'     => $child['name'],
+						'href'     => $this->url->link('product/category', 'path=' . $child_path),
+						'children' => $grandchildren_data
+					);
+				}]]></add>
+    </operation>
+  </file>
+</modification>

@@ -1,0 +1,24 @@
+# Local OpenCart configuration
+/config.php
+/admin/config.php
+/.htaccess
+.env
+.env.*
+!.env.example
+
+# Generated images and runtime data
+/image/cache/*
+!/image/cache/index.html
+/system/storage/cache/*
+/system/storage/download/*
+/system/storage/logs/*
+/system/storage/modification/*
+/system/storage/session/*
+/system/storage/upload/*
+!/system/storage/*/index.html
+!/system/storage/*/.htaccess
+
+# Logs and database backups
+*.log
+*.sql
+*.sql.gz
